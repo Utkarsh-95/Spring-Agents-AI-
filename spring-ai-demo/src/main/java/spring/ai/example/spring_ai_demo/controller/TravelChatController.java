@@ -1,6 +1,7 @@
 package spring.ai.example.spring_ai_demo.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.session.advisor.SessionMemoryAdvisor;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,9 +21,10 @@ public class TravelChatController {
     @GetMapping
     public String chat(@RequestParam String message, @RequestParam(defaultValue = "default-session") String sessionId) {
 
-        return travelPlannerAgent.prompt()
+        return travelPlannerAgent
+                .prompt()
                 .user(message)
-                .advisors(a -> a.param("chat_memory_conversation_id", sessionId))
+                .advisors(a -> a.param(SessionMemoryAdvisor.SESSION_ID_CONTEXT_KEY, sessionId))
                 .call()
                 .content();
     }
