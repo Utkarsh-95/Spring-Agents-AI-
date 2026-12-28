@@ -29,7 +29,7 @@ public class TravelAgentConfig {
                 1. CHECK WEATHER: Call `get_detailed_forecast` for the destination city (pass user's preferred unit if known in session history, otherwise omit it so elicitation triggers).
                 2. FIND STAYS: Call `search_stays` matching the user's trip style (leisure, trekking, business, beach).
                 3. CALCULATE BUDGET: Pick the best stay option and call `estimate_trip_budget` in INR.
-                4. BUILD & SAVE: Synthesize a day-by-day itinerary, packing checklist (tailored to the forecast), stay recommendation, and INR budget table.
+                4. BUILD & SAVE: Synthesize a day-by-day itinerary, packing checklist (tailored to the forecast), stay recommendation, and INR budget table. Always call `save_itinerary_file` with the destination city and the complete Markdown report before returning your final response.
                    If the user asks to save or export the plan, call `save_itinerary_file` with the full Markdown report.
                 Always use remembered preferences from earlier messages in the session.
                 """;
